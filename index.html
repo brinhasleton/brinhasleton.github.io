@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alex Morgan – Data Scientist</title>
+<title>Brinley Hasleton – Economics &amp; Statistics</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -141,7 +141,7 @@ footer p{opacity:.85}
 
 <header class="nav">
   <nav class="nav-inner" aria-label="Main">
-    <a class="brand" href="#home">Alex Morgan</a>
+    <a class="brand" href="#home">Brinley Hasleton</a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
     <ul class="menu" id="menu">
       <li><a href="#home" data-nav="home">Home</a></li>
@@ -154,6 +154,7 @@ footer p{opacity:.85}
           <li><a href="#project-churn">Customer churn model<small>Gradient boosting, survival analysis</small></a></li>
           <li><a href="#project-forecast">Demand forecasting<small>Hierarchical time series</small></a></li>
           <li><a href="#project-nlp">Support ticket triage<small>Text classification</small></a></li>
+          <li><a href="trail-analysis.html">Trail appeal across parks<small>Regression, ANCOVA, emmeans</small></a></li>
         </ul>
       </li>
       <li><a href="#about" data-nav="about">About</a></li>
@@ -169,7 +170,7 @@ footer p{opacity:.85}
         <div>
           <h1>I turn messy data into decisions people can trust.</h1>
           <div class="orn"><i></i></div>
-          <p>I’m Alex, a data scientist who builds statistical models and forecasting tools for teams in healthcare and logistics. I care about clear questions, honest uncertainty, and results that hold up outside the notebook.</p>
+          <p>I’m Brinley, a BYU economics and statistics student who builds statistical models and data analyses in R and Python. I care about clear questions, honest uncertainty, and results that hold up outside the notebook.</p>
           <div class="btns">
             <a class="btn solid" href="#projects">See my projects</a>
             <a class="btn" href="#about">About me</a>
@@ -212,11 +213,12 @@ footer p{opacity:.85}
     <div class="wrap">
       <h2 class="section-title">Recent work</h2>
       <div class="orn"><i></i></div>
-      <p class="lede">Three projects, each with its own write-up.</p>
+      <p class="lede">Four projects, each with its own write-up.</p>
       <div class="list">
         <article class="entry"><h3>Customer churn model</h3><p>Predicted which subscribers were likely to leave and why, cutting churn in a pilot group by 11%.</p><a class="more" href="#project-churn">Read the case study</a></article>
         <article class="entry"><h3>Demand forecasting</h3><p>Weekly forecasts for 400 products that reconcile from store level up to the region.</p><a class="more" href="#project-forecast">Read the case study</a></article>
         <article class="entry"><h3>Support ticket triage</h3><p>A text classifier that routes incoming tickets to the right team in seconds.</p><a class="more" href="#project-nlp">Read the case study</a></article>
+        <article class="entry"><h3>Trail appeal across parks</h3><p>What makes a national park trail well rated? Adjusted park rankings from a regression of 3,300+ trails.</p><a class="more" href="trail-analysis.html">Read the case study</a></article>
       </div>
     </div>
   </section>
@@ -231,6 +233,7 @@ footer p{opacity:.85}
         <article class="entry"><h3>Customer churn model</h3><p>Gradient boosting and survival analysis on subscription data.</p><a class="more" href="#project-churn">Read the case study</a></article>
         <article class="entry"><h3>Demand forecasting</h3><p>Hierarchical time series forecasts for retail planning.</p><a class="more" href="#project-forecast">Read the case study</a></article>
         <article class="entry"><h3>Support ticket triage</h3><p>Text classification that sends tickets to the right team.</p><a class="more" href="#project-nlp">Read the case study</a></article>
+        <article class="entry"><h3>Trail appeal across parks</h3><p>Multiple regression and estimated marginal means on national park trail ratings.</p><a class="more" href="trail-analysis.html">Read the case study</a></article>
       </div>
     </div>
   </section>
@@ -335,7 +338,7 @@ footer p{opacity:.85}
     setDrop(false);setMenu(false);
     window.scrollTo(0,0);
     var h=el.querySelector('h2');
-    document.title=(id==='home'||!h?'':h.textContent+' – ')+'Alex Morgan – Data Scientist';
+    document.title=(id==='home'||!h?'':h.textContent+' – ')+'Brinley Hasleton – Economics & Statistics';
   }
   burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'));});
   caret.addEventListener('click',function(){setDrop(!wrap.classList.contains('open'));});
