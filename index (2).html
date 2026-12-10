@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brinley Hasleton – Economics &amp; Statistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* The eight palette colors, and nothing else */
+  --clockwork:#72583E; --cedar:#7C7960; --latte:#DBC4A5; --olive:#44422D;
+  --noir:#443223; --mauve:#755151; --weathered:#A08670; --linen:#FFF9F3;
+  --display:"Cormorant Garamond","Palatino Linotype",Georgia,serif;
+  --body:"EB Garamond","Palatino Linotype",Georgia,serif;
+  --nav-h:68px;
+  --flourish:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 14'%3E%3Cpath d='M31 1l6 6-6 6-6-6z'/%3E%3Cpath d='M10 7h11M41 7h11' stroke='%23000' stroke-width='1'/%3E%3Ccircle cx='24' cy='7' r='1.4'/%3E%3Ccircle cx='38' cy='7' r='1.4'/%3E%3Ccircle cx='4' cy='7' r='1.6'/%3E%3Ccircle cx='58' cy='7' r='1.6'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:var(--nav-h)}
+body{background:var(--linen) radial-gradient(rgba(160,134,112,.16) 1px,transparent 1.2px) 0 0/16px 16px;color:var(--noir);font-family:var(--body);font-size:1.2rem;line-height:1.65;display:flex;flex-direction:column;min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mauve);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;color:var(--olive)}
+main{flex:1}
+
+/* Ornament */
+.orn{display:flex;align-items:center;gap:.7rem;color:var(--weathered);max-width:290px;margin:1.1rem 0}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:currentColor}
+.orn i{display:block;width:62px;height:14px;background:currentColor;-webkit-mask:var(--flourish) center/contain no-repeat;mask:var(--flourish) center/contain no-repeat}
+.orn.mid{margin-inline:auto}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:20;background:var(--noir);color:var(--latte);border-bottom:1px solid var(--weathered);box-shadow:0 1px 0 var(--noir),0 4px 0 -1px var(--weathered)}
+.nav-inner{max-width:1100px;margin:auto;padding:0 1.25rem;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--display);font-size:1.55rem;font-style:italic;font-weight:600;text-decoration:none;color:var(--linen)}
+.menu{display:flex;list-style:none;padding:0;gap:.5rem}
+.menu a,.caret{color:var(--latte);text-decoration:none;padding:.4rem .9rem;display:inline-block;font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase}
+.menu a:hover,.caret:hover{color:var(--linen)}
+.menu a[aria-current="page"]{color:var(--linen);box-shadow:inset 0 -2px var(--weathered)}
+.has-drop{position:relative;display:flex;align-items:center}
+.caret{background:none;border:0;cursor:pointer;padding:.4rem .5rem .4rem 0}
+.caret svg{width:12px;height:12px;transition:transform .2s;display:block}
+.has-drop.open .caret svg{transform:rotate(180deg)}
+.drop{position:absolute;top:100%;left:-.5rem;min-width:290px;background:var(--olive);list-style:none;padding:.5rem;margin-top:4px;border:1px solid var(--weathered);outline:1px solid var(--cedar);outline-offset:3px;box-shadow:0 12px 26px rgba(0,0,0,.35);display:none}
+.has-drop.open .drop,.has-drop:hover .drop,.has-drop:focus-within .drop{display:block}
+.drop a{display:block;text-transform:none;letter-spacing:.02em;font-size:1.25rem;padding:.55rem .8rem;font-style:italic}
+.drop a:hover{background:rgba(219,196,165,.14)}
+.drop small{display:block;font-family:var(--body);font-style:normal;font-weight:400;opacity:.8;font-size:.95rem;line-height:1.3;letter-spacing:0}
+.burger{display:none;background:none;border:1px solid var(--weathered);color:var(--latte);padding:.35rem .8rem;font-family:var(--display);font-size:1.1rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+
+/* Views */
+.view{display:none}
+.view.active{display:block}
+.wrap{max-width:1100px;margin:auto;padding:3.5rem 1.25rem}
+.narrow{max-width:66ch}
+
+/* Hero */
+.hero{position:relative;background:var(--noir);color:var(--latte);background-image:radial-gradient(ellipse at 80% 30%,rgba(114,88,62,.6),transparent 60%)}
+.hero::before{content:"";position:absolute;inset:12px;border:1px solid var(--weathered);outline:1px solid rgba(160,134,112,.5);outline-offset:4px;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center;padding-top:5rem;padding-bottom:5rem}
+.hero h1{color:var(--linen);font-size:clamp(2.4rem,5.5vw,4rem);font-weight:500;margin-bottom:.4rem}
+.hero p{font-size:1.3rem;max-width:44ch}
+.btns{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.8rem}
+.btn{display:inline-block;padding:.65rem 1.4rem;border:1px solid var(--latte);text-decoration:none;font-family:var(--display);font-weight:600;font-size:1.1rem;letter-spacing:.14em;text-transform:uppercase;color:var(--latte)}
+.btn.solid{background:var(--mauve);border-color:var(--mauve);color:var(--linen)}
+.btn:hover{background:var(--linen);color:var(--noir);border-color:var(--linen)}
+.plate{max-width:430px;margin:8px auto}
+.frame{position:relative;padding:22px;background:linear-gradient(135deg,var(--latte),var(--weathered) 30%,var(--latte) 52%,var(--weathered) 75%,var(--latte));border:1px solid var(--clockwork);box-shadow:0 16px 32px rgba(0,0,0,.5),inset 0 0 0 2px var(--clockwork),inset 0 0 0 6px var(--latte),inset 0 0 0 7px var(--clockwork),inset 0 0 0 11px var(--weathered),inset 0 0 0 12px var(--clockwork)}
+.corner{position:absolute;width:34px;height:34px;z-index:1;pointer-events:none}
+.corner.tl{top:1px;left:1px}
+.corner.tr{top:1px;right:1px;transform:scaleX(-1)}
+.corner.bl{bottom:1px;left:1px;transform:scaleY(-1)}
+.corner.br{bottom:1px;right:1px;transform:scale(-1)}
+.mat{background:var(--latte);padding:12px;border:2px solid var(--clockwork);box-shadow:inset 0 0 0 1px var(--weathered),inset 0 3px 8px rgba(68,50,35,.4)}
+.mat svg{width:100%;height:auto;display:block;background:var(--linen);border:1px solid var(--weathered)}
+.plaque{position:relative;z-index:2;width:88%;margin:-16px auto 0;padding:.6rem 2rem .65rem 1rem;color:var(--noir);font-family:var(--display);font-style:italic;font-weight:600;font-size:1.1rem;line-height:1.3;background:radial-gradient(ellipse at 30% 20%,var(--linen) 0,var(--latte) 75%);border:1px solid var(--weathered);box-shadow:inset 0 0 14px rgba(160,134,112,.9),0 6px 14px rgba(0,0,0,.4);transform:rotate(-1deg)}
+.plaque span{display:block;font-style:normal;font-weight:700;font-size:.95rem;letter-spacing:.05em;color:var(--clockwork)}
+.plaque::after{content:"";position:absolute;right:-9px;bottom:-11px;width:30px;height:30px;border-radius:50%;background:var(--mauve);box-shadow:inset 0 0 0 3px var(--mauve),inset 0 0 0 4px rgba(255,249,243,.55),0 2px 5px rgba(0,0,0,.45)}
+
+/* Tool band */
+.band{background:var(--olive);color:var(--linen);text-align:center;padding:1.1rem 1.25rem;font-family:var(--display);font-style:italic;font-weight:500;font-size:1.3rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.6rem;border-block:1px solid var(--weathered);box-shadow:inset 0 3px 0 -2px var(--cedar),inset 0 -3px 0 -2px var(--cedar)}
+.band span::before{content:"\2726";font-style:normal;color:var(--latte);margin-right:1.6rem;font-size:.8rem;vertical-align:middle}
+.band span:first-child::before{display:none}
+
+/* Content */
+.section-title{font-size:clamp(1.7rem,3.6vw,2.4rem);letter-spacing:.1em;text-transform:uppercase}
+.lede{color:var(--clockwork);margin-bottom:2rem}
+.list{display:grid;gap:1.8rem;grid-template-columns:repeat(auto-fit,minmax(285px,1fr))}
+.entry{position:relative;background:var(--latte);border:1px solid var(--weathered);border-top:6px solid var(--olive);outline:1px solid var(--weathered);outline-offset:-8px;padding:1.8rem 1.7rem}
+.entry::before,.entry::after{content:"";position:absolute;left:50%;width:9px;height:9px;margin-left:-5px;background:var(--linen);border:1px solid var(--weathered);transform:rotate(45deg)}
+.entry::before{top:-9px}
+.entry::after{bottom:-6px}
+.entry h3{font-size:1.65rem;margin-bottom:.4rem}
+.entry p{font-size:1.1rem}
+.more{display:inline-block;margin-top:.8rem;font-family:var(--display);font-style:italic;font-weight:600;font-size:1.2rem;color:var(--mauve)}
+.tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}
+.tags li{border:1px solid var(--olive);color:var(--olive);padding:.05rem .8rem;font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:.04em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:2rem 0;padding:1.3rem 0;border-block:3px double var(--weathered)}
+.facts b{display:block;font-family:var(--display);font-size:2.2rem;color:var(--mauve);line-height:1.1}
+.view p+p{margin-top:1rem}
+.back{display:inline-block;margin-bottom:1.5rem;font-family:var(--display);font-style:italic;font-weight:600;font-size:1.2rem;color:var(--mauve)}
+#about .orn+p::first-letter{float:left;font-family:var(--display);font-weight:600;font-size:4.4rem;line-height:.8;padding:.35rem .55rem 0 0;color:var(--mauve)}
+
+/* Footer */
+footer{background:var(--noir);color:var(--latte);border-top:1px solid var(--weathered);box-shadow:inset 0 4px 0 -3px var(--weathered)}
+.foot-orn{margin:2rem auto 0}
+footer .wrap{padding-top:1.8rem;padding-bottom:2.8rem;display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:center}
+footer h2{color:var(--linen);font-size:1.8rem;font-style:italic;font-weight:600}
+footer p{opacity:.85}
+.social{display:flex;gap:.9rem;flex-wrap:wrap}
+.social a{display:inline-flex;align-items:center;gap:.6rem;padding:.6rem 1.2rem;border:1px solid var(--latte);text-decoration:none;font-family:var(--display);font-weight:600;font-size:1.1rem;letter-spacing:.14em;text-transform:uppercase}
+.social a:hover{background:var(--latte);color:var(--noir)}
+.social svg{width:18px;height:18px;fill:currentColor}
+
+/* Mobile */
+@media (max-width:760px){
+  body{font-size:1.12rem}
+  .burger{display:block}
+  .menu{display:none;position:absolute;top:var(--nav-h);left:0;right:0;background:var(--noir);flex-direction:column;padding:.6rem 1.25rem 1rem;border-bottom:1px solid var(--weathered);max-height:calc(100vh - var(--nav-h));overflow:auto}
+  .menu.open{display:flex}
+  .has-drop{flex-wrap:wrap}
+  .has-drop>a{flex:1}
+  .drop{position:static;display:none;width:100%;box-shadow:none;outline:0;margin:0 0 .4rem;min-width:0}
+  .has-drop:hover .drop,.has-drop:focus-within .drop{display:none}
+  .has-drop.open .drop{display:block}
+  .hero::before{inset:8px}
+  .hero .wrap{grid-template-columns:1fr;gap:2.5rem;padding-top:3rem;padding-bottom:3.2rem}
+  .corner{width:28px;height:28px}
+  .frame{padding:18px}
+  .wrap{padding-top:2.5rem;padding-bottom:2.5rem}
+  .band span::before{margin-right:1rem}
+  .band{gap:.3rem 1rem}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <nav class="nav-inner" aria-label="Main">
+    <a class="brand" href="#home">Brinley Hasleton</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="#home" data-nav="home">Home</a></li>
+      <li class="has-drop" id="drop-wrap">
+        <a href="#projects" data-nav="projects">Projects</a>
+        <button class="caret" id="caret" aria-expanded="false" aria-controls="drop" aria-label="Show project list">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg>
+        </button>
+        <ul class="drop" id="drop">
+          <li><a href="#project-churn">Customer churn model<small>Gradient boosting, survival analysis</small></a></li>
+          <li><a href="#project-forecast">Demand forecasting<small>Hierarchical time series</small></a></li>
+          <li><a href="#project-nlp">Support ticket triage<small>Text classification</small></a></li>
+          <li><a href="all_trails_analysis.html">Trail appeal across parks<small>Regression, ANCOVA, emmeans</small></a></li>
+        </ul>
+      </li>
+      <li><a href="all_trails_analysis.html">Trail Analysis</a></li>
+      <li><a href="#about" data-nav="about">About</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="view" id="home">
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1>I turn messy data into decisions people can trust.</h1>
+          <div class="orn"><i></i></div>
+          <p>I’m Brinley, a BYU economics and statistics student who builds statistical models and data analyses in R and Python. I care about clear questions, honest uncertainty, and results that hold up outside the notebook.</p>
+          <div class="btns">
+            <a class="btn solid" href="#projects">See my projects</a>
+            <a class="btn" href="#about">About me</a>
+            <a class="btn" href="all_trails_analysis.html">Trail analysis</a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="corner" viewBox="0 0 40 40">
+            <path d="M13 21.500C13 31 21 37 36 37M21.500 13C31 13 37 21 37 36" style="fill:none;stroke:var(--clockwork)" stroke-width="1.3"/>
+            <circle cx="36" cy="37" r="1.8" style="fill:var(--clockwork)"/><circle cx="37" cy="36" r="1.8" style="fill:var(--clockwork)"/>
+            <circle cx="13" cy="13" r="9" style="fill:none;stroke:var(--clockwork)" stroke-width=".9" stroke-dasharray="1.5 2"/>
+            <circle cx="13" cy="13" r="6" style="fill:var(--latte);stroke:var(--clockwork)" stroke-width="1.2"/>
+            <circle cx="13" cy="13" r="2.4" style="fill:var(--clockwork)"/>
+          </symbol></defs></svg>
+          <div class="frame">
+            <svg class="corner tl" viewBox="0 0 40 40" aria-hidden="true"><use href="#corner" width="40" height="40"/></svg>
+            <svg class="corner tr" viewBox="0 0 40 40" aria-hidden="true"><use href="#corner" width="40" height="40"/></svg>
+            <svg class="corner bl" viewBox="0 0 40 40" aria-hidden="true"><use href="#corner" width="40" height="40"/></svg>
+            <svg class="corner br" viewBox="0 0 40 40" aria-hidden="true"><use href="#corner" width="40" height="40"/></svg>
+            <div class="mat">
+              <svg viewBox="0 0 320 220" role="img" aria-label="Scatter plot of points with a fitted trend line and confidence band">
+                <g stroke="#DBC4A5" stroke-width="1"><path d="M30 20V190H300" stroke="#A08670"/><path d="M30 150H300M30 110H300M30 70H300" stroke-dasharray="2 4"/></g>
+                <path d="M30 168 L300 52 L300 92 L30 182Z" fill="#7C7960" opacity=".28"/>
+                <path d="M30 175 L300 72" stroke="#44422D" stroke-width="2.5" fill="none"/>
+                <g fill="#443223">
+                  <circle cx="48" cy="170" r="3.5"/><circle cx="70" cy="178" r="3.5"/><circle cx="92" cy="160" r="3.5"/><circle cx="112" cy="156" r="3.5"/>
+                  <circle cx="136" cy="150" r="3.5"/><circle cx="158" cy="130" r="3.5"/><circle cx="178" cy="136" r="3.5"/><circle cx="202" cy="112" r="3.5"/>
+                  <circle cx="226" cy="104" r="3.5"/><circle cx="248" cy="94" r="3.5"/><circle cx="270" cy="70" r="3.5"/><circle cx="288" cy="80" r="3.5"/>
+                </g>
+                <circle cx="214" cy="52" r="5.5" fill="#755151"/>
+              </svg>
+            </div>
+          </div>
+          <figcaption class="plaque"><span>Fig. 1. Linear fit, n = 12, with confidence band</span>A fitted trend, and the one point worth investigating.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="band" aria-label="Tools">
+      <span>Python</span><span>R</span><span>SQL</span><span>scikit-learn</span><span>PyTorch</span><span>ggplot2</span>
+    </div>
+    <div class="wrap">
+      <h2 class="section-title">Recent work</h2>
+      <div class="orn"><i></i></div>
+      <p class="lede">Four projects, each with its own write-up.</p>
+      <div class="list">
+        <article class="entry"><h3>Customer churn model</h3><p>Predicted which subscribers were likely to leave and why, cutting churn in a pilot group by 11%.</p><a class="more" href="#project-churn">Read the case study</a></article>
+        <article class="entry"><h3>Demand forecasting</h3><p>Weekly forecasts for 400 products that reconcile from store level up to the region.</p><a class="more" href="#project-forecast">Read the case study</a></article>
+        <article class="entry"><h3>Support ticket triage</h3><p>A text classifier that routes incoming tickets to the right team in seconds.</p><a class="more" href="#project-nlp">Read the case study</a></article>
+        <article class="entry"><h3>Trail appeal across parks</h3><p>What makes a national park trail well rated? Adjusted park rankings from a regression of 3,300+ trails.</p><a class="more" href="all_trails_analysis.html">Read the case study</a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="view" id="projects">
+    <div class="wrap">
+      <h2 class="section-title">Projects</h2>
+      <div class="orn"><i></i></div>
+      <p class="lede narrow">Selected work, from first question to final decision. Each page covers the problem, the method, and what changed afterward.</p>
+      <div class="list">
+        <article class="entry"><h3>Customer churn model</h3><p>Gradient boosting and survival analysis on subscription data.</p><a class="more" href="#project-churn">Read the case study</a></article>
+        <article class="entry"><h3>Demand forecasting</h3><p>Hierarchical time series forecasts for retail planning.</p><a class="more" href="#project-forecast">Read the case study</a></article>
+        <article class="entry"><h3>Support ticket triage</h3><p>Text classification that sends tickets to the right team.</p><a class="more" href="#project-nlp">Read the case study</a></article>
+        <article class="entry"><h3>Trail appeal across parks</h3><p>Multiple regression and estimated marginal means on national park trail ratings.</p><a class="more" href="all_trails_analysis.html">Read the case study</a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT PAGES -->
+  <section class="view" id="project-churn">
+    <div class="wrap narrow">
+      <a class="back" href="#projects">Back to all projects</a>
+      <h2 class="section-title">Customer churn model</h2>
+      <ul class="tags"><li>Python</li><li>XGBoost</li><li>Survival analysis</li></ul>
+      <p><b>The problem.</b> A subscription business wanted to know which customers were about to cancel, early enough to do something about it.</p>
+      <p><b>The approach.</b> I combined a gradient boosted classifier with a Cox survival model, so the team saw both who was at risk and when. Features came from billing, usage, and support history.</p>
+      <div class="facts"><div><b>0.87</b>AUC on holdout</div><div><b>11%</b>churn reduction in pilot</div><div><b>6 weeks</b>from idea to launch</div></div>
+      <p><b>The outcome.</b> Retention offers went to the highest-risk group first. Replace this text with your own results and links.</p>
+    </div>
+  </section>
+
+  <section class="view" id="project-forecast">
+    <div class="wrap narrow">
+      <a class="back" href="#projects">Back to all projects</a>
+      <h2 class="section-title">Demand forecasting</h2>
+      <ul class="tags"><li>R</li><li>fable</li><li>Hierarchical forecasting</li></ul>
+      <p><b>The problem.</b> Store managers and regional planners kept getting forecasts that disagreed with each other.</p>
+      <p><b>The approach.</b> I fit models at every level of the product and store hierarchy, then reconciled them so the numbers add up. Prediction intervals were reported alongside every forecast.</p>
+      <div class="facts"><div><b>400</b>products forecast</div><div><b>18%</b>lower weekly error</div><div><b>3</b>planning teams aligned</div></div>
+      <p><b>The outcome.</b> One set of numbers for everyone. Replace this text with your own results and links.</p>
+    </div>
+  </section>
+
+  <section class="view" id="project-nlp">
+    <div class="wrap narrow">
+      <a class="back" href="#projects">Back to all projects</a>
+      <h2 class="section-title">Support ticket triage</h2>
+      <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Text classification</li></ul>
+      <p><b>The problem.</b> Support tickets sat in a shared queue until someone sorted them by hand.</p>
+      <p><b>The approach.</b> I trained a TF-IDF and logistic regression baseline, then compared it with a fine-tuned transformer. The simpler model won on cost and was easier to explain.</p>
+      <div class="facts"><div><b>92%</b>routing accuracy</div><div><b>2 sec</b>per ticket</div><div><b>40%</b>less manual sorting</div></div>
+      <p><b>The outcome.</b> Tickets reach the right team on arrival. Replace this text with your own results and links.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="view" id="about">
+    <div class="wrap narrow">
+      <h2 class="section-title">About</h2>
+      <div class="orn"><i></i></div>
+      <p>I study how things change and what makes them change. I started in statistics, moved into machine learning, and now spend most of my time helping teams ask better questions of their data.</p>
+      <p>I like work where the answer has to be explained to someone who will act on it. That means plain language, careful validation, and charts that don’t overstate what the data shows.</p>
+      <h3 style="margin-top:2rem;font-size:1.6rem">Tools I use</h3>
+      <ul class="tags"><li>Python</li><li>R</li><li>SQL</li><li>scikit-learn</li><li>PyTorch</li><li>ggplot2</li><li>Git</li></ul>
+      <p>Away from the keyboard, I am usually hiking or reading.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="orn mid foot-orn"><i></i></div>
+  <div class="wrap">
+    <div>
+      <h2>Let’s talk</h2>
+      <p>Open to new projects and conversations.</p>
+    </div>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/your-handle" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var views=document.querySelectorAll('.view'),
+      links=document.querySelectorAll('[data-nav]'),
+      menu=document.getElementById('menu'),
+      burger=document.getElementById('burger'),
+      wrap=document.getElementById('drop-wrap'),
+      caret=document.getElementById('caret');
+
+  function setDrop(open){
+    wrap.classList.toggle('open',open);
+    caret.setAttribute('aria-expanded',open);
+  }
+  function setMenu(open){
+    menu.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',open);
+  }
+  function route(){
+    var id=location.hash.slice(1)||'home';
+    var el=document.getElementById(id);
+    if(!el||!el.classList.contains('view')){id='home';el=document.getElementById('home');}
+    views.forEach(function(v){v.classList.toggle('active',v===el);});
+    var section=id.indexOf('project-')===0?'projects':id;
+    links.forEach(function(a){
+      if(a.dataset.nav===section){a.setAttribute('aria-current','page');}else{a.removeAttribute('aria-current');}
+    });
+    setDrop(false);setMenu(false);
+    window.scrollTo(0,0);
+    var h=el.querySelector('h2');
+    document.title=(id==='home'||!h?'':h.textContent+' – ')+'Brinley Hasleton – Economics & Statistics';
+  }
+  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'));});
+  caret.addEventListener('click',function(){setDrop(!wrap.classList.contains('open'));});
+  document.addEventListener('click',function(e){if(!wrap.contains(e.target))setDrop(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){setDrop(false);setMenu(false);}});
+  window.addEventListener('hashchange',route);
+  route();
+})();
+</script>
+</body>
+</html>
